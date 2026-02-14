@@ -1,0 +1,27 @@
+MAX_ITER = 100
+
+for each pixel (px, py) in canvas:
+
+    // Map pixel coordinates to complex plane
+    c_real = px * 3.0 - 2.0      // maps [0,1] → [-2,1]
+    c_imag = py * 3.0 - 1.5      // maps [0,1] → [-1.5,1.5]
+
+    z_real = 0
+    z_imag = 0
+    iter = 0
+
+    while iter < MAX_ITER:
+        // z = z² + c
+        temp = z_real*z_real - z_imag*z_imag + c_real
+        z_imag = 2*z_real*z_imag + c_imag
+        z_real = temp
+
+        if (z_real*z_real + z_imag*z_imag) > 4:
+            break
+
+        iter = iter + 1
+
+    if iter == MAX_ITER:
+        color pixel black        // inside Mandelbrot set
+    else:
+        color pixel based on iter
